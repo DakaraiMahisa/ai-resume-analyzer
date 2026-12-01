@@ -5,12 +5,12 @@ import com.airesumeanalyzer.backend.auth.security.exception.RestAuthenticationEn
 import com.airesumeanalyzer.backend.auth.security.jwt.JwtAuthenticationFilter;
 import com.airesumeanalyzer.backend.observability.RequestCorrelationFilter;
 import com.airesumeanalyzer.backend.observability.RequestLoggingFilter;
+import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.ProviderManager;
@@ -30,6 +30,7 @@ import org.springframework.security.web.authentication.password.HaveIBeenPwnedRe
 
 
 import java.util.List;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -64,7 +65,9 @@ public class SecurityConfig {
                         .accessDeniedHandler(accessDeniedHandler)
                 )
                 .authorizeHttpRequests(requests -> {
-
+                    requests
+                            .dispatcherTypeMatchers(DispatcherType.ASYNC)
+                            .permitAll();
                     adminPaths.forEach(path ->
                             requests.requestMatchers(path).hasRole("ADMIN")
                     );

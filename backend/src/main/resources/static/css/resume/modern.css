@@ -1,0 +1,290 @@
+@page {
+    size: A4;
+    margin: 14mm 15mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.42;
+}
+
+.resume-container {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+}
+
+/* ================= HEADER ================= */
+.resume-header {
+    padding-bottom: 13px;
+    border-bottom: 1.5px solid #cbd5e1;
+    margin-bottom: 16px;
+}
+
+.resume-name {
+    font-size: 24pt;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 3px;
+    color: #0f172a;
+}
+
+.professional-title {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #5b46e6;
+    margin: 0 0 8px;
+}
+
+.contact-details {
+    font-size: 8.75pt;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.contact-item {
+    display: inline-block;
+    width: 32%;
+    margin: 0 1% 3px 0;
+    vertical-align: top;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.contact-item strong {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* ================= TWO-COLUMN LAYOUT ================= */
+.resume-layout {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.main-column,
+.sidebar {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.main-column {
+    width: 64%;
+    padding-right: 18px;
+}
+
+.sidebar {
+    width: 36%;
+    padding-left: 16px;
+    border-left: 1px solid #e2e8f0;
+}
+
+/* ================= SECTIONS ================= */
+.resume-section {
+    margin-bottom: 16px;
+}
+
+.resume-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-heading {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 3px;
+    margin: 0 0 8px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+/* ================= MAIN COLUMN ENTRIES ================= */
+.resume-entry {
+    margin-bottom: 11px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.resume-entry:last-child {
+    margin-bottom: 0;
+}
+
+.entry-header-row {
+    display: table;
+    width: 100%;
+    margin-bottom: 1px;
+}
+
+.entry-title-cell {
+    display: table-cell;
+    vertical-align: baseline;
+}
+
+.entry-date-cell {
+    display: table-cell;
+    text-align: right;
+    vertical-align: baseline;
+    white-space: nowrap;
+    font-size: 8.25pt;
+    font-weight: 500;
+    color: #64748b;
+    padding-left: 8px;
+}
+
+.resume-entry h3 {
+    margin: 0;
+    font-size: 10pt;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.entry-subheading {
+    margin: 1px 0 3px;
+    font-size: 9pt;
+    color: #475569;
+}
+
+.entry-subheading strong {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.entry-meta {
+    margin: 0 0 4px;
+    font-size: 8.25pt;
+    color: #64748b;
+}
+
+.tech-stack {
+    margin: 3px 0 4px;
+    font-size: 8.5pt;
+    color: #475569;
+}
+
+p {
+    margin: 0 0 4px;
+}
+
+ul {
+    margin: 3px 0 0;
+    padding-left: 15px;
+}
+
+li {
+    margin-bottom: 2.5px;
+    color: #1e293b;
+}
+
+li:last-child {
+    margin-bottom: 0;
+}
+
+/* ================= SIDEBAR ENTRIES ================= */
+.sidebar .resume-entry {
+    margin-bottom: 9px;
+}
+
+.sidebar .resume-entry h3 {
+    font-size: 9.25pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 1px;
+}
+
+.sidebar-skill-row {
+    margin: 0 0 5px;
+    font-size: 8.75pt;
+    line-height: 1.4;
+}
+
+.sidebar-skill-row:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar-skill-label {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.sidebar-skill-list {
+    color: #334155;
+}
+
+.sidebar-meta {
+    margin: 0 0 2px;
+    font-size: 8.5pt;
+    line-height: 1.38;
+    color: #475569;
+}
+
+/* ================= LANGUAGES ================= */
+.languages-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.language-cell {
+    width: 50%;
+    vertical-align: top;
+    padding: 0 8px 6px 0;
+}
+
+.language-cell h3 {
+    font-size: 9.25pt;
+    font-weight: 700;
+    margin: 0 0 2px;
+    color: #0f172a;
+}
+
+.language-cell p {
+    font-size: 8.25pt;
+    margin: 0 0 1px;
+    color: #475569;
+}
+
+/* ================= SCREEN & PRINT ================= */
+@media screen {
+    body {
+        padding: 20px;
+        background: #e2e8f0;
+    }
+
+    .resume-container {
+        max-width: 210mm;
+        min-height: 297mm;
+        padding: 14mm 15mm;
+        background: #ffffff;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+    }
+
+    .resume-container {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+    }
+}

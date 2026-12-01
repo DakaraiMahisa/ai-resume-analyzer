@@ -1,0 +1,270 @@
+@page {
+    size: A4;
+    margin: 15mm 18mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #1e293b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9.75pt;
+    line-height: 1.45;
+}
+
+.resume-container {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+}
+
+/* ================= HEADER ================= */
+.resume-header {
+    text-align: left;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #1e3a5f;
+}
+
+.resume-name {
+    margin: 0 0 3px;
+    font-size: 24pt;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0f172a;
+}
+
+.professional-title {
+    margin: 0 0 9px;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #1e3a5f;
+}
+
+.contact-details {
+    font-size: 8.75pt;
+    line-height: 1.45;
+    color: #334155;
+}
+
+.contact-item {
+    display: inline-block;
+    width: 32%;
+    margin: 0 1% 3px 0;
+    vertical-align: top;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.contact-item strong {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+a {
+    color: #1e3a5f;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+/* ================= SECTIONS ================= */
+.resume-content {
+    width: 100%;
+}
+
+.resume-section {
+    margin-bottom: 17px;
+}
+
+.resume-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-heading {
+    margin: 0 0 9px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #cbd5e1;
+    color: #1e3a5f;
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    break-after: avoid;
+    page-break-after: avoid;
+}
+
+/* ================= ENTRIES ================= */
+.resume-entry {
+    margin-bottom: 11px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+.resume-entry:last-child {
+    margin-bottom: 0;
+}
+
+.entry-header-row {
+    display: table;
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+.entry-title-cell {
+    display: table-cell;
+    vertical-align: baseline;
+}
+
+.entry-date-cell {
+    display: table-cell;
+    text-align: right;
+    vertical-align: baseline;
+    white-space: nowrap;
+    font-size: 8.75pt;
+    font-weight: 600;
+    color: #475569;
+    padding-left: 12px;
+}
+
+.resume-entry h3 {
+    margin: 0;
+    font-size: 10.25pt;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.entry-subheading {
+    margin: 1px 0 4px;
+    font-size: 9.25pt;
+    color: #334155;
+}
+
+.entry-subheading strong {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.entry-meta {
+    margin: 0 0 4px;
+    font-size: 8.75pt;
+    color: #64748b;
+}
+
+p {
+    margin: 0 0 5px;
+}
+
+/* ================= LISTS & BULLETS ================= */
+ul {
+    margin: 4px 0 0;
+    padding-left: 18px;
+}
+
+li {
+    margin-bottom: 3px;
+    padding-left: 2px;
+}
+
+li:last-child {
+    margin-bottom: 0;
+}
+
+strong {
+    font-weight: 700;
+}
+
+/* ================= SKILLS ================= */
+.skill-category-block {
+    margin-bottom: 6px;
+}
+
+.skill-category-block:last-child {
+    margin-bottom: 0;
+}
+
+.skill-row {
+    margin: 0;
+    font-size: 9.25pt;
+}
+
+.skill-category-label {
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.skill-list {
+    color: #334155;
+}
+
+/* ================= TECH STACK ================= */
+.tech-stack {
+    margin: 4px 0 0;
+    font-size: 8.75pt;
+    color: #475569;
+}
+
+/* ================= LANGUAGES ================= */
+.languages-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.language-cell {
+    width: 50%;
+    vertical-align: top;
+    padding: 0 14px 8px 0;
+}
+
+.language-cell h3 {
+    margin: 0 0 3px;
+    font-size: 9.75pt;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.language-cell p {
+    margin: 0 0 2px;
+    font-size: 8.75pt;
+    color: #334155;
+}
+
+/* ================= SCREEN & PRINT ================= */
+@media screen {
+    body {
+        padding: 20px;
+        background: #e2e8f0;
+    }
+
+    .resume-container {
+        max-width: 210mm;
+        min-height: 297mm;
+        padding: 15mm 18mm;
+        margin: 0 auto;
+        background: #ffffff;
+        box-shadow: 0 2px 12px rgba(15, 23, 42, 0.12);
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+    }
+
+    .resume-container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    a {
+        color: #1e3a5f;
+    }
+}

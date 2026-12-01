@@ -1,7 +1,7 @@
 package com.airesumeanalyzer.backend.common.storage;
 
 import com.airesumeanalyzer.backend.common.exception.base.StorageException;
-import com.airesumeanalyzer.backend.processing.enums.DocumentType;
+import com.airesumeanalyzer.backend.processing.enums.StorageNamespace;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -34,22 +34,36 @@ public class LocalDocumentStorage implements DocumentStorage {
 
     @Override
     public String store(
-            DocumentType documentType,
+            StorageNamespace namespace,
             UUID storageKey,
             String originalFilename,
             InputStream content,
             long contentLength
     ) {
+        if (namespace == null || storageKey == null) {
+            throw new StorageException(
+                    "Storage namespace and storage key are required."
+            );
+        }
+
+        if (content == null) {
+            throw new StorageException(
+                    "Document content cannot be null."
+            );
+        }
+
         String extension = extractExtension(originalFilename);
 
-        String directoryName = switch (documentType) {
-            case RESUME -> "resumes";
-            case JOB_DESCRIPTION -> "job-descriptions";
+        String directoryName = switch (namespace) {
+            case RESUMES -> "resumes";
+            case JOB_DESCRIPTIONS -> "job-descriptions";
+            case GENERATED_RESUMES -> "generated-resumes";
         };
 
-        String fileName = switch (documentType) {
-            case RESUME -> "resume";
-            case JOB_DESCRIPTION -> "job-description";
+        String fileName = switch (namespace) {
+            case RESUMES -> "resume";
+            case JOB_DESCRIPTIONS -> "job-description";
+            case GENERATED_RESUMES -> "resume";
         };
 
         Path documentDirectory = storageRoot
@@ -63,10 +77,7 @@ public class LocalDocumentStorage implements DocumentStorage {
         try {
             Files.createDirectories(documentDirectory);
 
-            Files.copy(
-                    content,
-                    targetPath
-            );
+            Files.copy(content, targetPath);
 
             return storageRoot.relativize(targetPath)
                     .toString()
