@@ -29,53 +29,62 @@ export function ProfileCompletionCard() {
   const completion = completionQuery.data;
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-5">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h2 className="font-semibold text-text-primary">
+    <section className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-text-secondary">
             Profile completion
-          </h2>
+          </p>
 
-          <p className="mt-1 text-sm text-text-secondary">
+          <p className="mt-1 text-sm text-text-muted">
             {completion.completedFields} of {completion.totalFields} fields
             completed
           </p>
+
+          <p className="mt-3 text-sm text-text-secondary">
+            {completion.isComplete
+              ? "Your professional profile is complete."
+              : "Complete your professional details to build a stronger career profile."}
+          </p>
         </div>
 
-        <span className="text-2xl font-semibold text-brand">
-          {completion.completionPercentage}%
-        </span>
+        <div className="flex shrink-0 items-center gap-3">
+          <div
+            className="h-2 w-24 overflow-hidden rounded-full bg-surface-subtle"
+            role="progressbar"
+            aria-label="Profile completion"
+            aria-valuenow={completion.completionPercentage}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
+            <div
+              className="h-full rounded-full bg-brand transition-all duration-300"
+              style={{ width: `${completion.completionPercentage}%` }}
+            />
+          </div>
+
+          <span className="text-2xl font-semibold tabular-nums text-text-primary">
+            {completion.completionPercentage}%
+          </span>
+        </div>
       </div>
 
-      <div
-        className="mt-4 h-2 overflow-hidden rounded-full bg-border"
-        role="progressbar"
-        aria-label="Profile completion"
-        aria-valuenow={completion.completionPercentage}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <div
-          className="h-full rounded-full bg-brand transition-all duration-300"
-          style={{ width: `${completion.completionPercentage}%` }}
-        />
-      </div>
-
-      {completion.isComplete ? (
-        <p className="mt-3 text-sm text-text-secondary">
-          Your professional profile is complete.
-        </p>
-      ) : (
-        <div className="mt-4">
-          <p className="text-sm font-medium text-text-primary">
-            Fields to complete
+      {!completion.isComplete && completion.missingFields.length > 0 && (
+        <div className="mt-5 border-t border-border-subtle pt-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+            Still to complete
           </p>
 
-          <ul className="mt-2 list-inside list-disc space-y-1 text-sm text-text-secondary">
+          <div className="mt-3 flex flex-wrap gap-2">
             {completion.missingFields.map((field) => (
-              <li key={field}>{field}</li>
+              <span
+                key={field}
+                className="rounded-md bg-surface-subtle px-2.5 py-1.5 text-xs font-medium text-text-secondary"
+              >
+                {field}
+              </span>
             ))}
-          </ul>
+          </div>
         </div>
       )}
     </section>

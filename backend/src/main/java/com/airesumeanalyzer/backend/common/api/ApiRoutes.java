@@ -19,4 +19,10 @@ public final class ApiRoutes {
 
     public static final String CAREER_PROFILE = API_V1 + "/career/profile";
 
+    public static final String CANDIDATE_RESUMES = API_V1 + "/candidate-resumes";
+
+    public static final String RESUME_TEMPLATES = API_V1 + "/resume-templates";
+
+    public static final String RESUME_DOCUMENTS =  CANDIDATE_RESUMES + "/{resumeId}/documents";
+
 }

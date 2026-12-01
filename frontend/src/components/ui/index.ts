@@ -14,3 +14,4 @@ export { Spinner } from "./Spinner";
 export type { SpinnerProps } from "./Spinner";
 export { ThemeToggle } from "./ThemeToggle";
 export { Textarea } from "./Textarea";
+export { ConfirmDialog } from "./ConfirmDialog";

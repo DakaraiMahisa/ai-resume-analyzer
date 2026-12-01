@@ -18,7 +18,11 @@ import {
   AnalysesPage,
 } from "@/modules/analysis";
 import { CareerProfilePage } from "@/modules/career/pages/CareerProfilePage";
-
+import {
+  CandidateResumesPage,
+  CreateResumePage,
+  ResumeEditorPage,
+} from "@/modules/candidate-resume/pages";
 export const router = createBrowserRouter([
   {
     errorElement: (
@@ -89,6 +93,18 @@ export const router = createBrowserRouter([
               {
                 path: "career",
                 element: <CareerProfilePage />,
+              },
+              {
+                path: "candidate-resumes/new",
+                element: <CreateResumePage />,
+              },
+              {
+                path: "candidate-resumes/:resumeId",
+                element: <ResumeEditorPage />,
+              },
+              {
+                path: "candidate-resumes",
+                element: <CandidateResumesPage />,
               },
             ],
           },

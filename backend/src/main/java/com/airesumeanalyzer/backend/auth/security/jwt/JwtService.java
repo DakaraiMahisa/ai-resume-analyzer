@@ -85,6 +85,33 @@ public class JwtService {
             return false;
         }
     }
+    public boolean validateAccessToken(String token) {
+
+        try {
+            Claims claims = getClaims(token);
+
+            return ACCESS_TOKEN.equals(
+                    claims.get(TOKEN_TYPE_CLAIM, String.class)
+            );
+
+        } catch (JwtException | IllegalArgumentException exception) {
+            return false;
+        }
+    }
+
+    public boolean validateRefreshToken(String token) {
+
+        try {
+            Claims claims = getClaims(token);
+
+            return REFRESH_TOKEN.equals(
+                    claims.get(TOKEN_TYPE_CLAIM, String.class)
+            );
+
+        } catch (JwtException | IllegalArgumentException exception) {
+            return false;
+        }
+    }
 
     public String hashToken(String token) {
         try {

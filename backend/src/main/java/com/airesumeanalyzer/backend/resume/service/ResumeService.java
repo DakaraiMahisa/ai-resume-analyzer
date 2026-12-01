@@ -1,5 +1,6 @@
 package com.airesumeanalyzer.backend.resume.service;
 
+import com.airesumeanalyzer.backend.processing.enums.StorageNamespace;
 import com.airesumeanalyzer.backend.user.entity.User;
 import com.airesumeanalyzer.backend.user.repository.UserRepository;
 import com.airesumeanalyzer.backend.common.enums.DocumentProcessingStatus;
@@ -59,14 +60,12 @@ public class ResumeService {
                     exception
             );
         }
-        Optional<Resume> existingResume =
-                resumeRepository.findByChecksum(checksum);
-
-        if (existingResume.isPresent()) {
+        if (resumeRepository.existsByOwnerIdAndChecksum(userId, checksum)) {
             throw new ConflictException(
-                    "This resume has already been uploaded."
+                    "You have already uploaded this resume."
             );
         }
+
         User owner = userRepository.findById(userId)
                 .orElseThrow(() ->
                         new ResourceNotFoundException("User not found.")
@@ -84,7 +83,7 @@ public class ResumeService {
 
         try {
             storagePath = documentStorage.store(
-                    DocumentType.RESUME,
+                    StorageNamespace.RESUMES,
                     storageKey,
                     file.getOriginalFilename(),
                     file.getInputStream(),

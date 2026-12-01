@@ -1,5 +1,6 @@
 package com.airesumeanalyzer.backend.jobdescription.service;
 
+import com.airesumeanalyzer.backend.processing.enums.StorageNamespace;
 import com.airesumeanalyzer.backend.user.entity.User;
 import com.airesumeanalyzer.backend.user.repository.UserRepository;
 import com.airesumeanalyzer.backend.common.enums.DocumentProcessingStatus;
@@ -98,7 +99,7 @@ public class JobDescriptionServiceImpl implements JobDescriptionService {
 
         try {
             storagePath = documentStorage.store(
-                    DocumentType.JOB_DESCRIPTION,
+                    StorageNamespace.JOB_DESCRIPTIONS,
                     storageKey,
                     file.getOriginalFilename(),
                     file.getInputStream(),

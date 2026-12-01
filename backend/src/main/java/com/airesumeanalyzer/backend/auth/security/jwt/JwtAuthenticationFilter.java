@@ -14,6 +14,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -50,7 +51,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         try {
-            if (!jwtService.validateToken(token)) {
+            if (!jwtService.validateAccessToken(token)) {
                 SecurityContextHolder.clearContext();
                 authenticationEntryPoint.commence(
                         request,
@@ -74,7 +75,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             setSecurityContext(email, request);
 
-        } catch (ResourceNotFoundException exception) {
+        } catch (ResourceNotFoundException | DisabledException exception) {
             SecurityContextHolder.clearContext();
 
             authenticationEntryPoint.commence(
@@ -112,7 +113,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 .orElseThrow(() ->
                         new ResourceNotFoundException("User not found.")
                 );
-
+        if (!user.isEnabled()) {
+            throw new DisabledException("User account is disabled.");
+        }
         CurrentUserPrincipal principal =
                 new CurrentUserPrincipal(user);
 
