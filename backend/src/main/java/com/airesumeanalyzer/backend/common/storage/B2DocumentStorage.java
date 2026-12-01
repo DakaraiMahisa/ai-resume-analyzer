@@ -3,6 +3,7 @@ package com.airesumeanalyzer.backend.common.storage;
 
 import com.airesumeanalyzer.backend.common.exception.base.StorageException;
 import com.airesumeanalyzer.backend.processing.enums.DocumentType;
+import com.airesumeanalyzer.backend.processing.enums.StorageNamespace;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -31,7 +32,7 @@ public class B2DocumentStorage implements DocumentStorage {
 
     @Override
     public String store(
-            DocumentType documentType,
+            StorageNamespace namespace,
             UUID storageKey,
             String originalFilename,
             InputStream content,
@@ -46,7 +47,7 @@ public class B2DocumentStorage implements DocumentStorage {
         }
 
         String objectKey = generateObjectKey(
-                documentType,
+                namespace,
                 storageKey,
                 originalFilename
         );
@@ -114,25 +115,29 @@ public class B2DocumentStorage implements DocumentStorage {
     }
 
     private String generateObjectKey(
-            DocumentType documentType,
+            StorageNamespace namespace,
             UUID storageKey,
             String originalFilename
     ) {
-        if (documentType == null || storageKey == null) {
+        if (namespace == null || storageKey == null) {
             throw new StorageException(
-                    "Document type and storage key are required."
+                    "Storage namespace and storage key are required."
             );
         }
 
         String extension = extractExtension(originalFilename);
 
-        return switch (documentType) {
-            case RESUME ->
+        return switch (namespace) {
+            case RESUMES ->
                     "resumes/" + storageKey + "/resume" + extension;
 
-            case JOB_DESCRIPTION ->
+            case JOB_DESCRIPTIONS ->
                     "job-descriptions/" + storageKey
                             + "/job-description" + extension;
+
+            case GENERATED_RESUMES ->
+                    "generated-resumes/" + storageKey
+                            + "/resume" + extension;
         };
     }
 
@@ -159,8 +164,11 @@ public class B2DocumentStorage implements DocumentStorage {
         }
 
         if (!storagePath.startsWith("resumes/")
-                && !storagePath.startsWith("job-descriptions/")) {
-            throw new StorageException("Unsupported document storage path.");
+                && !storagePath.startsWith("job-descriptions/")
+                && !storagePath.startsWith("generated-resumes/")) {
+            throw new StorageException(
+                    "Unsupported document storage path."
+            );
         }
     }
 }

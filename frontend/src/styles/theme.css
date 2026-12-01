@@ -57,6 +57,13 @@
   --theme-surface-overlay: var(--neutral-0);
 
   /* ---------------------------------------------------------
+ * SIDEBAR
+ * --------------------------------------------------------- */
+
+  --theme-sidebar-background: var(--neutral-100);
+  --theme-sidebar-hover: var(--neutral-200);
+
+  /* ---------------------------------------------------------
    * TEXT
    * --------------------------------------------------------- */
 
@@ -215,6 +222,13 @@
   --color-surface-subtle: var(--theme-surface-subtle);
   --color-surface-raised: var(--theme-surface-raised);
   --color-surface-overlay: var(--theme-surface-overlay);
+
+  /* ---------------------------------------------------------
+ * COLORS — SIDEBAR
+ * --------------------------------------------------------- */
+
+  --color-sidebar-background: var(--theme-sidebar-background);
+  --color-sidebar-hover: var(--theme-sidebar-hover);
 
   /* ---------------------------------------------------------
    * COLORS — TEXT
@@ -441,6 +455,12 @@
   --theme-surface-raised: var(--neutral-800);
   --theme-surface-overlay: var(--neutral-800);
 
+  /* ---------------------------------------------------------
+ * Sidebar
+ * --------------------------------------------------------- */
+
+  --theme-sidebar-background: var(--neutral-900);
+  --theme-sidebar-hover: var(--neutral-800);
   /* ---------------------------------------------------------
    * Text
    * --------------------------------------------------------- */

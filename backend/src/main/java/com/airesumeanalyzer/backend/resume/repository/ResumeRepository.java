@@ -12,7 +12,5 @@ public interface ResumeRepository extends JpaRepository<Resume, UUID> {
 
     Optional<Resume> findByIdAndOwnerId(UUID resumeId, UUID ownerId);
 
-    Optional<Resume> findByChecksum(String checksum);
-
     boolean existsByOwnerIdAndChecksum(UUID ownerId, String checksum);
 }

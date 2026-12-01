@@ -56,8 +56,8 @@ export function ProfessionalExperienceSection() {
   const experiences = experiencesQuery.data ?? [];
 
   return (
-    <section className="rounded-lg border border-border bg-surface p-5 sm:p-6">
-      <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+    <section className="rounded-xl border border-border bg-surface p-5 sm:p-6">
+      <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-lg font-semibold text-text-primary">
             Professional Experience
@@ -105,7 +105,7 @@ export function ProfessionalExperienceSection() {
           {experiences.map((experience) => (
             <article
               key={experience.id}
-              className="border-b border-border pb-5 last:border-b-0 last:pb-0"
+              className="border-b border-border-subtle pb-6 last:border-b-0 last:pb-0"
             >
               {editingExperienceId === experience.id ? (
                 <div className="rounded-lg border border-border p-4 sm:p-5">
@@ -123,11 +123,11 @@ export function ProfessionalExperienceSection() {
                 <>
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                     <div>
-                      <h3 className="font-semibold text-text-primary">
+                      <h3 className="text-base font-semibold tracking-tight text-text-primary">
                         {experience.jobTitle}
                       </h3>
 
-                      <p className="text-sm text-text-secondary">
+                      <p className="mt-1 text-sm text-text-secondary">
                         {experience.companyName}
                         {experience.location && ` · ${experience.location}`}
                       </p>
@@ -166,21 +166,28 @@ export function ProfessionalExperienceSection() {
                     </div>
                   </div>
 
-                  <p className="mt-2 text-sm text-text-secondary">
-                    {experience.startDate} –{" "}
-                    {experience.currentlyWorking
-                      ? "Present"
-                      : (experience.endDate ?? "End date not specified")}
-                  </p>
-
-                  {experience.employmentType && (
-                    <p className="text-xs text-text-secondary">
-                      {experience.employmentType.replaceAll("_", " ")}
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <p className="text-xs text-text-muted">
+                      {experience.startDate} –{" "}
+                      {experience.currentlyWorking
+                        ? "Present"
+                        : (experience.endDate ?? "End date not specified")}
                     </p>
-                  )}
+
+                    {experience.employmentType && (
+                      <>
+                        <span className="text-text-muted" aria-hidden="true">
+                          ·
+                        </span>
+                        <p className="text-xs capitalize text-text-muted">
+                          {experience.employmentType.replaceAll("_", " ")}
+                        </p>
+                      </>
+                    )}
+                  </div>
 
                   {experience.description && (
-                    <p className="mt-3 whitespace-pre-line text-sm leading-6 text-text-secondary">
+                    <p className="mt-4 max-w-3xl whitespace-pre-line text-sm leading-7 text-text-secondary">
                       {experience.description}
                     </p>
                   )}

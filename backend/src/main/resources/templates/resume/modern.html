@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title th:text="${resume.resumeName}">Resume</title>
+
+    <link rel="stylesheet" href="/css/resume/modern.css" />
+</head>
+
+<body>
+
+<div class="resume-container">
+
+    <header class="resume-header">
+        <h1 class="resume-name"
+            th:text="${resume.personalInfo != null ? resume.personalInfo.fullName : ''}">
+            Candidate Name
+        </h1>
+
+        <div class="professional-title"
+             th:if="${resume.personalInfo != null
+                    and resume.personalInfo.professionalTitle != null
+                    and !#strings.isEmpty(#strings.trim(resume.personalInfo.professionalTitle))}"
+             th:text="${resume.personalInfo.professionalTitle}">
+            Professional Title
+        </div>
+
+        <div class="contact-details">
+            <span class="contact-item"
+                  th:if="${resume.personalInfo != null
+                         and resume.personalInfo.email != null
+                         and !#strings.isEmpty(#strings.trim(resume.personalInfo.email))}">
+                <strong>Email:</strong>
+                <span th:text="${resume.personalInfo.email}"></span>
+            </span>
+
+            <span class="contact-item"
+                  th:if="${resume.personalInfo != null
+                         and resume.personalInfo.phone != null
+                         and !#strings.isEmpty(#strings.trim(resume.personalInfo.phone))}">
+                <strong>Phone:</strong>
+                <span th:text="${resume.personalInfo.phone}"></span>
+            </span>
+
+            <span class="contact-item"
+                  th:if="${resume.personalInfo != null
+                         and resume.personalInfo.location != null
+                         and !#strings.isEmpty(#strings.trim(resume.personalInfo.location))}">
+                <strong>Location:</strong>
+                <span th:text="${resume.personalInfo.location}"></span>
+            </span>
+
+            <span class="contact-item"
+                  th:if="${resume.personalInfo != null
+                         and urlValidator.isValid(resume.personalInfo.linkedin)}">
+                <strong>LinkedIn:</strong>
+                <a th:href="${resume.personalInfo.linkedin}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   th:text="${urlFormatter.extractIdentifier(resume.personalInfo.linkedin, 'linkedin')}">
+                </a>
+            </span>
+
+            <span class="contact-item"
+                  th:if="${resume.personalInfo != null
+                         and urlValidator.isValid(resume.personalInfo.github)}">
+                <strong>GitHub:</strong>
+                <a th:href="${resume.personalInfo.github}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   th:text="${urlFormatter.extractIdentifier(resume.personalInfo.github, 'github')}">
+                </a>
+            </span>
+
+            <span class="contact-item"
+                  th:if="${resume.personalInfo != null
+                         and urlValidator.isValid(resume.personalInfo.portfolioUrl)}">
+                <strong>Portfolio:</strong>
+                <a th:href="${resume.personalInfo.portfolioUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   th:text="${urlFormatter.extractIdentifier(resume.personalInfo.portfolioUrl, 'portfolio')}">
+                </a>
+            </span>
+        </div>
+    </header>
+
+    <div class="resume-layout">
+
+        <main class="main-column">
+            <th:block th:each="section : ${resume.mainSections}">
+
+                <!-- PROFESSIONAL SUMMARY -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'PROFESSIONAL_SUMMARY'
+                                 and resume.professionalSummary != null
+                                 and !#strings.isEmpty(#strings.trim(resume.professionalSummary))}">
+
+                    <h2 class="section-heading">Professional Summary</h2>
+
+                    <p th:text="${resume.professionalSummary}">
+                        Professional summary content
+                    </p>
+
+                </section>
+
+                <!-- EXPERIENCE -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'EXPERIENCE'
+                                 and resume.experience != null
+                                 and !resume.experience.isEmpty()}">
+
+                    <h2 class="section-heading">Experience</h2>
+
+                    <div class="resume-entry"
+                         th:each="item : ${resume.experience}">
+
+                        <div class="entry-header-row">
+                            <div class="entry-title-cell">
+                                <h3 th:text="${item.jobTitle}">Job Title</h3>
+                            </div>
+                            <div class="entry-date-cell"
+                                 th:if="${item.startDate != null or item.endDate != null or item.currentlyWorking}">
+                                <span th:if="${item.startDate != null}"
+                                      th:text="${dateFormatter.format(item.startDate)}"></span>
+                                <span th:if="${item.endDate != null}"
+                                      th:text="' – ' + ${dateFormatter.format(item.endDate)}"></span>
+                                <span th:if="${item.currentlyWorking}"> – Present</span>
+                            </div>
+                        </div>
+
+                        <p class="entry-subheading">
+                            <strong th:text="${item.companyName}">Company</strong>
+                            <span th:if="${item.location != null and !#strings.isEmpty(#strings.trim(item.location))}"
+                                  th:text="' · ' + ${item.location}"></span>
+                            <span th:if="${item.employmentType != null and !#strings.isEmpty(#strings.trim(item.employmentType))}"
+                                  th:text="' · ' + ${item.employmentType}"></span>
+                        </p>
+
+                        <p th:if="${item.description != null and !#strings.isEmpty(#strings.trim(item.description))}"
+                           th:text="${item.description}">
+                        </p>
+
+                        <ul th:if="${item.achievements != null and !item.achievements.isEmpty()}">
+                            <li th:each="achievement : ${item.achievements}"
+                                th:text="${achievement}">
+                            </li>
+                        </ul>
+
+                    </div>
+                </section>
+
+                <!-- PROJECTS -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'PROJECTS'
+                                 and resume.projects != null
+                                 and !resume.projects.isEmpty()}">
+
+                    <h2 class="section-heading">Projects</h2>
+
+                    <div class="resume-entry"
+                         th:each="item : ${resume.projects}">
+
+                        <div class="entry-header-row">
+                            <div class="entry-title-cell">
+                                <h3 th:text="${item.name}">Project Name</h3>
+                            </div>
+                            <div class="entry-date-cell"
+                                 th:if="${item.startDate != null or item.endDate != null or item.currentlyWorking}">
+                                <span th:if="${item.startDate != null}"
+                                      th:text="${dateFormatter.format(item.startDate)}"></span>
+                                <span th:if="${item.endDate != null}"
+                                      th:text="' – ' + ${dateFormatter.format(item.endDate)}"></span>
+                                <span th:if="${item.currentlyWorking}"> – Present</span>
+                            </div>
+                        </div>
+
+                        <p class="entry-subheading"
+                           th:if="${(item.role != null and !#strings.isEmpty(#strings.trim(item.role))) or urlValidator.isValid(item.projectUrl)}">
+                            <span th:if="${item.role != null and !#strings.isEmpty(#strings.trim(item.role))}"
+                                  th:text="${item.role}"></span>
+                            <span th:if="${item.role != null and !#strings.isEmpty(#strings.trim(item.role)) and urlValidator.isValid(item.projectUrl)}"> · </span>
+                            <a th:if="${urlValidator.isValid(item.projectUrl)}"
+                               th:href="${item.projectUrl}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               th:text="${item.name}">Project Link
+                            </a>
+                        </p>
+
+                        <p th:if="${item.description != null and !#strings.isEmpty(#strings.trim(item.description))}"
+                           th:text="${item.description}">
+                        </p>
+
+                        <p class="tech-stack"
+                           th:if="${item.technologies != null and !item.technologies.isEmpty()}">
+                            <strong>Tech:</strong>
+                            <span th:text="${#strings.listJoin(item.technologies, ' • ')}">
+                                Java • Spring Boot
+                            </span>
+                        </p>
+
+                        <ul th:if="${item.achievements != null and !item.achievements.isEmpty()}">
+                            <li th:each="achievement : ${item.achievements}"
+                                th:text="${achievement}">
+                            </li>
+                        </ul>
+
+                    </div>
+                </section>
+
+                <!-- EDUCATION -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'EDUCATION'
+                                 and resume.education != null
+                                 and !resume.education.isEmpty()}">
+
+                    <h2 class="section-heading">Education</h2>
+
+                    <div class="resume-entry"
+                         th:each="item : ${resume.education}">
+
+                        <div class="entry-header-row">
+                            <div class="entry-title-cell">
+                                <h3 th:text="${item.degree}">Degree</h3>
+                            </div>
+                            <div class="entry-date-cell"
+                                 th:if="${item.startDate != null or item.endDate != null or item.currentlyStudying}">
+                                <span th:if="${item.startDate != null}"
+                                      th:text="${dateFormatter.format(item.startDate)}"></span>
+                                <span th:if="${item.endDate != null}"
+                                      th:text="' – ' + ${dateFormatter.format(item.endDate)}"></span>
+                                <span th:if="${item.currentlyStudying}"> – Present</span>
+                            </div>
+                        </div>
+
+                        <p class="entry-subheading">
+                            <strong th:text="${item.institution}">Institution</strong>
+                            <span th:if="${item.fieldOfStudy != null and !#strings.isEmpty(#strings.trim(item.fieldOfStudy))}"
+                                  th:text="' · ' + ${item.fieldOfStudy}"></span>
+                        </p>
+
+                        <p class="entry-meta"
+                           th:if="${(item.location != null and !#strings.isEmpty(#strings.trim(item.location))) or (item.grade != null and !#strings.isEmpty(#strings.trim(item.grade)))}">
+                            <span th:if="${item.location != null and !#strings.isEmpty(#strings.trim(item.location))}"
+                                  th:text="${item.location}"></span>
+                            <span th:if="${item.location != null and !#strings.isEmpty(#strings.trim(item.location)) and item.grade != null and !#strings.isEmpty(#strings.trim(item.grade))}"> · </span>
+                            <span th:if="${item.grade != null and !#strings.isEmpty(#strings.trim(item.grade))}">
+                                <strong>Grade:</strong> <span th:text="${item.grade}"></span>
+                            </span>
+                        </p>
+
+                        <p th:if="${item.description != null and !#strings.isEmpty(#strings.trim(item.description))}"
+                           th:text="${item.description}">
+                        </p>
+
+                    </div>
+                </section>
+
+                <!-- CUSTOM SECTIONS -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'CUSTOM_SECTIONS'
+                                 and resume.customSections != null
+                                 and !resume.customSections.isEmpty()}">
+
+                    <div th:each="customSection : ${resume.customSections}"
+                         class="resume-section">
+
+                        <h2 class="section-heading"
+                            th:text="${customSection.title}">
+                            Custom Section
+                        </h2>
+
+                        <div class="resume-entry"
+                             th:if="${customSection.entries != null}"
+                             th:each="item : ${customSection.entries}">
+
+                            <h3 th:if="${item.heading != null}"
+                                th:text="${item.heading}">
+                                Entry Heading
+                            </h3>
+
+                            <p class="entry-subheading"
+                               th:if="${item.subheading != null}"
+                               th:text="${item.subheading}">
+                                Entry Subheading
+                            </p>
+
+                            <p th:if="${item.description != null and !#strings.isEmpty(#strings.trim(item.description))}"
+                               th:text="${item.description}">
+                            </p>
+
+                            <ul th:if="${item.bulletPoints != null and !item.bulletPoints.isEmpty()}">
+                                <li th:each="point : ${item.bulletPoints}"
+                                    th:text="${point}">
+                                </li>
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </th:block>
+        </main>
+
+        <aside class="sidebar">
+
+            <th:block th:each="section : ${resume.sidebarSections}">
+
+                <!-- SKILLS -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'SKILLS'
+                                 and resume.skills != null
+                                 and !resume.skills.isEmpty()}">
+
+                    <h2 class="section-heading">Technical Skills</h2>
+
+                    <p class="sidebar-skill-row"
+                       th:each="category : ${resume.skills}">
+                        <span class="sidebar-skill-label"
+                              th:if="${category.categoryName != null and !#strings.isEmpty(#strings.trim(category.categoryName))}"
+                              th:text="${category.categoryName} + ': '"></span>
+                        <span class="sidebar-skill-list"
+                              th:if="${category.skills != null and !category.skills.isEmpty()}">
+                            <th:block th:each="skill, iterStat : ${category.skills}">
+                                <span th:text="${skill.name}"></span><span th:if="${skill.yearsOfExperience != null}" th:text="' (' + ${skill.yearsOfExperience} + 'y)'"></span><span th:if="${!iterStat.last}"> • </span>
+                            </th:block>
+                        </span>
+                    </p>
+
+                </section>
+
+                <!-- CERTIFICATIONS -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'CERTIFICATIONS'
+                                 and resume.certifications != null
+                                 and !resume.certifications.isEmpty()}">
+
+                    <h2 class="section-heading">Certifications</h2>
+
+                    <div class="resume-entry"
+                         th:each="item : ${resume.certifications}">
+
+                        <h3 th:text="${item.name}">Certification Name</h3>
+
+                        <p class="sidebar-meta">
+                            <span th:if="${item.issuingOrganization != null and !#strings.isEmpty(#strings.trim(item.issuingOrganization))}"
+                                  th:text="${item.issuingOrganization}"></span>
+                            <span th:if="${item.issueDate != null}">
+                                <span th:if="${item.issuingOrganization != null and !#strings.isEmpty(#strings.trim(item.issuingOrganization))}"> • </span>
+                                <span th:text="${dateFormatter.format(item.issueDate)}"></span>
+                            </span>
+                            <span th:if="${!item.doesNotExpire and item.expirationDate != null}"
+                                  th:text="' – ' + ${dateFormatter.format(item.expirationDate)}"></span>
+                        </p>
+
+                        <p class="sidebar-meta"
+                           th:if="${(item.credentialId != null and !#strings.isEmpty(#strings.trim(item.credentialId))) or urlValidator.isValid(item.credentialUrl)}">
+                            <span th:if="${item.credentialId != null and !#strings.isEmpty(#strings.trim(item.credentialId))}">
+                                <strong>ID:</strong> <span th:text="${item.credentialId}"></span>
+                            </span>
+                            <span th:if="${urlValidator.isValid(item.credentialUrl)}">
+                                <span th:if="${item.credentialId != null and !#strings.isEmpty(#strings.trim(item.credentialId))}"> · </span>
+                                <a th:href="${item.credentialUrl}" target="_blank" rel="noopener noreferrer">View Credential</a>
+                            </span>
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- ACHIEVEMENTS -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'ACHIEVEMENTS'
+                                 and resume.achievements != null
+                                 and !resume.achievements.isEmpty()}">
+
+                    <h2 class="section-heading">Achievements</h2>
+
+                    <div class="resume-entry"
+                         th:each="item : ${resume.achievements}">
+
+                        <h3 th:text="${item.title}">Achievement Title</h3>
+
+                        <p class="sidebar-meta"
+                           th:if="${item.issuingOrganization != null or item.achievementType != null or item.date != null}">
+                            <strong th:if="${item.issuingOrganization != null}"
+                                    th:text="${item.issuingOrganization}"></strong>
+                            <span th:if="${item.achievementType != null}">
+                                <span th:if="${item.issuingOrganization != null}"> · </span>
+                                <span th:text="${item.achievementType}"></span>
+                            </span>
+                            <span th:if="${item.date != null}">
+                                <span th:if="${item.issuingOrganization != null or item.achievementType != null}"> · </span>
+                                <span th:text="${dateFormatter.format(item.date)}"></span>
+                            </span>
+                        </p>
+
+                        <p class="sidebar-meta"
+                           th:if="${item.description != null and !#strings.isEmpty(#strings.trim(item.description))}"
+                           th:text="${item.description}">
+                        </p>
+
+                        <p class="sidebar-meta"
+                           th:if="${urlValidator.isValid(item.credentialUrl)}">
+                            <a th:href="${item.credentialUrl}" target="_blank" rel="noopener noreferrer">View Credential</a>
+                        </p>
+
+                    </div>
+                </section>
+
+                <!-- LANGUAGES -->
+                <section class="resume-section"
+                         th:if="${section.name() == 'LANGUAGES'
+                                 and resume.languages != null
+                                 and !resume.languages.isEmpty()}">
+
+                    <h2 class="section-heading">Languages</h2>
+
+                    <table class="languages-table">
+                        <tr th:each="item, stat : ${resume.languages}"
+                            th:if="${stat.index % 2 == 0}">
+
+                            <td class="language-cell">
+                                <h3 th:text="${item.language}">Language</h3>
+                                <p th:if="${item.nativeLanguage}"><strong>Native</strong></p>
+                                <p th:if="${item.speakingLevel != null}">Speaking: <span th:text="${item.speakingLevel}"></span></p>
+                                <p th:if="${item.listeningLevel != null}">Listening: <span th:text="${item.listeningLevel}"></span></p>
+                                <p th:if="${item.readingLevel != null}">Reading: <span th:text="${item.readingLevel}"></span></p>
+                                <p th:if="${item.writingLevel != null}">Writing: <span th:text="${item.writingLevel}"></span></p>
+                            </td>
+
+                            <td class="language-cell"
+                                th:if="${stat.index + 1 < resume.languages.size()}"
+                                th:with="next=${resume.languages[stat.index + 1]}">
+                                <h3 th:text="${next.language}">Language</h3>
+                                <p th:if="${next.nativeLanguage}"><strong>Native</strong></p>
+                                <p th:if="${next.speakingLevel != null}">Speaking: <span th:text="${next.speakingLevel}"></span></p>
+                                <p th:if="${next.listeningLevel != null}">Listening: <span th:text="${next.listeningLevel}"></span></p>
+                                <p th:if="${next.readingLevel != null}">Reading: <span th:text="${next.readingLevel}"></span></p>
+                                <p th:if="${next.writingLevel != null}">Writing: <span th:text="${next.writingLevel}"></span></p>
+                            </td>
+
+                            <td class="language-cell"
+                                th:if="${stat.index + 1 >= resume.languages.size()}">
+                            </td>
+
+                        </tr>
+                    </table>
+
+                </section>
+
+            </th:block>
+
+        </aside>
+
+    </div>
+
+</div>
+
+</body>
+</html>

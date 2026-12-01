@@ -1,3 +1,5 @@
+import axios from "axios";
+
 import { refresh } from "@/modules/auth/api/auth.api";
 import { useAuthStore } from "@/core/auth/auth-store";
 import { tokenStorage } from "@/core/auth/token-storage";
@@ -16,7 +18,16 @@ export const restoreAuthSession = async (): Promise<void> => {
     useAuthStore
       .getState()
       .setAuthenticated(response.accessToken, response.refreshToken);
-  } catch {
-    useAuthStore.getState().clearAuthentication();
+  } catch (error) {
+    if (
+      axios.isAxiosError(error) &&
+      (error.response?.status === 401 || error.response?.status === 403)
+    ) {
+      useAuthStore.getState().clearAuthentication();
+      return;
+    }
+
+    // Preserve the refresh token when the failure is temporary.
+    useAuthStore.getState().setInitializing(false);
   }
 };

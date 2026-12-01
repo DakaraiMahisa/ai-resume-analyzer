@@ -39,8 +39,8 @@ public class PathsConfig {
                 "/api/v1/analysis/**",
                 "/api/v1/users/**",
                 "/api/v1/career/profile/**",
-                "/actuator/metrics",
-                "/actuator/metrics/**"
+                "/api/v1/candidate-resumes/**",
+                "/api/v1/resume-templates/**"
 
         );
     }
